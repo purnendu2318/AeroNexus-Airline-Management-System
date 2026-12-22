@@ -1,0 +1,42 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ login VARCHAR(32) PRIMARY KEY, password_hash VARCHAR(100) NOT NULL, authority VARCHAR(25) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS operations (
+ id INT PRIMARY KEY, revision INT NOT NULL, payload LONGTEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bookings (
+ pnr VARCHAR(36) PRIMARY KEY, login VARCHAR(32) NOT NULL, request_id VARCHAR(36) NOT NULL,
+ created_at BIGINT NOT NULL, cancelled BOOLEAN NOT NULL, paid_wallet BOOLEAN NOT NULL,
+ amount BIGINT NOT NULL, UNIQUE(login,request_id), FOREIGN KEY(login) REFERENCES accounts(login)
+);
+CREATE TABLE IF NOT EXISTS tickets (
+ pnr VARCHAR(36) NOT NULL, seq INT NOT NULL, details TEXT NOT NULL,
+ PRIMARY KEY(pnr,seq), FOREIGN KEY(pnr) REFERENCES bookings(pnr)
+);
+CREATE TABLE IF NOT EXISTS seats (
+ service VARCHAR(16) NOT NULL, departure VARCHAR(10) NOT NULL, seat VARCHAR(4) NOT NULL,
+ login VARCHAR(32) NOT NULL, token VARCHAR(36) NOT NULL, fare INT NOT NULL, expires BIGINT NOT NULL,
+ PRIMARY KEY(service,departure,seat), FOREIGN KEY(login) REFERENCES accounts(login)
+);
+CREATE TABLE IF NOT EXISTS quotes (
+ token VARCHAR(36) PRIMARY KEY, login VARCHAR(32) NOT NULL, items LONGTEXT NOT NULL, expires BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS revisions (
+ revision INT PRIMARY KEY, saved_at BIGINT NOT NULL, snapshot LONGTEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS help_requests (
+ id VARCHAR(36) PRIMARY KEY, login VARCHAR(32) NOT NULL, subject VARCHAR(64) NOT NULL,
+ question VARCHAR(600) NOT NULL, response VARCHAR(600) NOT NULL, created_at BIGINT NOT NULL,
+ FOREIGN KEY(login) REFERENCES accounts(login)
+);
+CREATE TABLE IF NOT EXISTS traveller_profiles (
+ login VARCHAR(32) PRIMARY KEY, nickname VARCHAR(48) NOT NULL, airport VARCHAR(3) NOT NULL,
+ FOREIGN KEY(login) REFERENCES accounts(login)
+);
+
+CREATE TABLE IF NOT EXISTS journey_updates (
+ event_id VARCHAR(36) PRIMARY KEY, login VARCHAR(32) NOT NULL, pnr VARCHAR(36) NOT NULL,
+ service VARCHAR(20) NOT NULL, summary VARCHAR(320) NOT NULL, sent BIGINT NOT NULL, confirmed BIGINT,
+ FOREIGN KEY(pnr) REFERENCES bookings(pnr), FOREIGN KEY(login) REFERENCES accounts(login)
+);

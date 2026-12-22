@@ -1,0 +1,123 @@
+.sky9,
+.apron9 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #092137;
+  color: #fff;
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 62px);
+  margin: 26px 0;
+}
+.sky9:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, #061a30fa, #061a3070),
+    url(horizon9.png) right 82%/201% auto;
+  z-index: -1;
+}
+.sky9.admin9:before {
+  background-position: left 82%;
+}
+.sky9 small,
+.sky9 h2 {
+  color: white;
+}
+.sky9 h2 {
+  font:
+    clamp(36px, 5vw, 72px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.sky9 i {
+  color: #ff986a;
+}
+.sky9 button,
+.apron9 button {
+  color: #102644;
+  background: #fff9ef;
+  border: none;
+}
+.grid9,
+.gates9 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot9 {
+  border-radius: 18px;
+  background: url(horizon9.png) no-repeat;
+  background-size: 201%;
+  aspect-ratio: 1;
+}
+.track9 {
+  border-bottom: 1px dashed #f9ddc3;
+  font-size: 32px;
+}
+#jet9 {
+  position: relative;
+  color: #ff8653;
+}
+#progress9,
+progress {
+  display: block;
+  width: 100%;
+  accent-color: #ff612f;
+  margin: 18px 0;
+}
+.strip9 {
+  border-block: 2px solid #fff8;
+  background: #38485b;
+  text-align: center;
+  padding: 12px;
+  letter-spacing: 0.35em;
+}
+.gates9 {
+  margin: 42px 0 20px;
+  border-bottom: 8px solid #8c9fad;
+  padding-bottom: 18px;
+}
+.gates9 button[aria-pressed="true"] {
+  background: #ff784e;
+}
+#rows9 select {
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 800px) {
+  .grid9 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gates9 {
+    gap: 5px;
+  }
+  .gates9 button {
+    padding: 10px 2px;
+  }
+  .strip9 {
+    letter-spacing: 0;
+  }
+  .sky9:before {
+    background-size: auto 201%;
+  }
+  .line8 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky9,
+  .apron9,
+  .shot9 {
+    animation: rise9 0.38s ease-out;
+  }
+  @keyframes rise9 {
+    from {
+      opacity: 0.3;
+      transform: translateY(10px);
+    }
+  }
+}

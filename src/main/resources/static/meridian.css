@@ -1,0 +1,679 @@
+body {
+  --navy: #0c203b;
+  --ink: #10233f;
+  --accent: #916428;
+  --orange: #c29a5b;
+  --bg: #faf9f5;
+  --paper: white;
+  --line: #dedfdc;
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: light;
+}
+body header {
+  padding: 18px 5%;
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand11 {
+  font: 800 25px Manrope;
+  letter-spacing: -1.3px;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body nav button,
+body nav a,
+footer button,
+footer a {
+  background: none;
+  border: 0;
+  color: inherit;
+  box-shadow: none;
+  text-decoration: none;
+  font: 700 14px Manrope;
+  padding: 11px 14px;
+}
+body nav button:hover,
+body nav a:hover {
+  color: var(--accent);
+  background: none;
+}
+button {
+  border-radius: 7px;
+  box-shadow: none;
+}
+body button.primary,
+body .search button.primary,
+body .dispatch .primary,
+body nav .primary {
+  background: #112948;
+  color: white;
+  padding: 14px 23px;
+  border-radius: 7px;
+}
+body button.primary:hover,
+body .search button.primary:hover {
+  background: #805825;
+  color: white;
+}
+main:has(.cover11) {
+  margin-top: 0;
+}
+.cover11 {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 38px max(5vw, calc(50vw - 608px)) 132px;
+  height: clamp(480px, 40vw, 710px);
+  color: white;
+  background:
+    linear-gradient(90deg, #04173375, transparent 70%),
+    url(coast.png) center 51% / cover;
+}
+.cover11 h1,
+.headline11 h2,
+.next11 h2,
+.story11 h2 {
+  font: normal clamp(66px, 7.6vw, 128px)/0.96 Instrument;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+}
+.cover11 i {
+  color: #ffe2b0;
+}
+.cover11 .legend11 {
+  align-self: flex-end;
+  color: white;
+  background: #081b3459;
+  border: 1px solid #fff9;
+  border-radius: 30px;
+  padding: 13px 22px;
+  backdrop-filter: blur(10px);
+}
+main .search {
+  position: relative;
+  background: white;
+  margin: -96px auto 65px;
+  box-shadow: 0 18px 52px #0d224214;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 32px 32px;
+}
+.tabs11 {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.tabs11 button,
+.tabs11 button[aria-pressed="true"] {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 19px 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+  font-size: 15px;
+}
+.tabs11 button[aria-pressed="true"],
+.tabs11 button:hover {
+  border-color: #bc9156;
+}
+.headline11 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+.headline11 small,
+.story11 small {
+  color: var(--accent);
+}
+.headline11 h2,
+.next11 h2,
+.story11 h2 {
+  font-size: clamp(46px, 5vw, 78px);
+  margin: 12px 0;
+}
+.post11 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 20px;
+}
+.post11 button {
+  height: clamp(350px, 33vw, 480px);
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  overflow: hidden;
+  border: 0;
+  padding: 28px;
+  color: white;
+  background: #0b2139;
+  border-radius: 13px;
+  display: flex;
+  align-items: end;
+}
+.post11 button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, #051329ee);
+  z-index: -1;
+}
+.post11 .scene8 {
+  position: absolute;
+  min-width: 100%;
+  height: 100%;
+  width: auto;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -2;
+  transition: transform 0.7s;
+}
+.post11 button:hover .scene8 {
+  transform: translateX(-50%) scale(1.06);
+}
+.post11 b {
+  display: block;
+  font: normal 52px Instrument;
+}
+.story11,
+.next11 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  padding: 0;
+  background: #0d2441;
+  color: white;
+  margin: 70px 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.story11 > div:not(.window11),
+.next11 > div:first-child {
+  padding: clamp(24px, 4vw, 62px);
+}
+.story11 small,
+.next11 small {
+  color: #edcd9a;
+}
+.window11 {
+  background: url(horizon9.png) left 12%/201% auto;
+  min-height: 260px;
+}
+.next11 {
+  margin: 22px 0 32px;
+}
+.next11 .window11 {
+  background: url(summit.png) 90% center/cover;
+}
+.journey11 {
+  display: flex;
+  gap: 5px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+.journey11 span {
+  border-top: 3px solid #66809b;
+  color: #b1bece;
+  font-size: 12px;
+  flex: 1;
+  padding: 8px 0;
+}
+.journey11 .hit {
+  border-color: #dfbf85;
+  color: white;
+}
+.public11 footer {
+  width: 100%;
+  background: #0b203b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  opacity: 1;
+  color: white;
+  padding: 46px 5%;
+  margin: 85px 0 0;
+}
+footer b {
+  font: 800 22px Manrope;
+  text-transform: none;
+}
+footer button,
+footer a {
+  font-size: 13px;
+}
+.login11 {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 610px;
+  background: white;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 12px 60px #142f4210;
+}
+.login11:before {
+  content: "";
+  height: 100%;
+  background: url(summit.png) 87% center/cover;
+}
+.login11 > div {
+  padding: clamp(25px, 4vw, 68px);
+}
+.login11 h2.display {
+  font-size: clamp(50px, 5vw, 76px);
+  margin: 18px 0;
+}
+.login11 form,
+.form11 {
+  display: grid;
+  gap: 16px;
+  max-width: 600px;
+  margin: 24px 0;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 115px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font: inherit;
+  background: white;
+  color: var(--ink);
+}
+.line8 {
+  overflow-wrap: anywhere;
+}
+output[role="alert"] {
+  color: #aa3117;
+}
+.station11 {
+  --bg: #f4f6f8;
+  --ink: #202833;
+  --paper: white;
+  --accent: #176353;
+  --line: #e0e5ea;
+  --orange: #26806b;
+  background: var(--bg);
+  font-size: 14px;
+}
+.station11 .login11:before {
+  background: url(horizon9.png) left bottom/auto 201%;
+}
+.station11 button.primary {
+  background: #176353;
+  color: white;
+}
+.station11 main {
+  max-width: 1600px;
+  width: 94%;
+  margin: 32px auto;
+}
+.station11.signed11 {
+  padding-left: 224px;
+}
+.signed11 header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #17232d;
+  color: #fff;
+  width: 224px;
+  display: block;
+  padding: 24px 14px;
+  overflow: auto;
+  z-index: 5;
+}
+.signed11 .brand11 {
+  font-size: 21px;
+  padding: 0 6px 22px;
+}
+.signed11 nav {
+  display: flex;
+  flex-flow: column;
+  align-items: stretch;
+  gap: 3px;
+}
+.signed11 nav small {
+  margin: 18px 12px 5px;
+  color: #97aab8;
+  font-size: 10px;
+}
+.signed11 nav button {
+  color: #d1dbe3;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px 13px;
+}
+.signed11 nav button span {
+  width: 18px;
+  text-align: center;
+}
+.signed11 nav button em {
+  font-style: normal;
+}
+.signed11 nav button:hover,
+.signed11 nav button[aria-current="page"] {
+  color: white;
+  background: #324650;
+}
+.signed11 #fold11 {
+  position: absolute;
+  right: 6px;
+  top: 19px;
+  padding: 10px;
+}
+.signed11.fold11 {
+  padding-left: 72px;
+}
+.fold11 header {
+  width: 72px;
+}
+.fold11 nav em,
+.fold11 nav small,
+.fold11 .brand11 {
+  display: none;
+}
+.fold11 #fold11 {
+  position: static;
+}
+.station11 h1,
+.station11 .display {
+  font: 800 clamp(25px, 2.5vw, 36px)/1.25 Manrope;
+  letter-spacing: -0.045em;
+  margin: 6px 0 18px;
+}
+.station11 h2 {
+  font: 750 18px Manrope;
+  letter-spacing: -0.4px;
+}
+.station11 .row {
+  gap: 12px;
+}
+.kpi11,
+.split11 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin: 18px 0;
+}
+.kpi11 button,
+.split11 article,
+.table11 {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  padding: 21px;
+  min-width: 0;
+}
+.kpi11 button {
+  font-size: 13px;
+  color: #516172;
+}
+.kpi11 strong {
+  font-size: clamp(21px, 2vw, 33px);
+  color: #17232d;
+  display: block;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.split11 {
+  grid-template-columns: 1.5fr 1fr;
+}
+.split11 h2 {
+  margin: 0;
+}
+#map11 svg {
+  display: block;
+  width: 100%;
+  max-height: 258px;
+  background: #edf3f5;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+.watch11 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e7ebef;
+  border-radius: 0;
+  padding: 18px 0;
+  margin: 3px 0;
+  background: none;
+  color: #344457;
+}
+.watch11 b {
+  color: #176353;
+}
+.station11 .watch11:hover {
+  background: #f3faf7;
+}
+.table11 input,
+.table11 select {
+  width: auto;
+  max-width: 100%;
+}
+.scroll11 {
+  overflow: auto;
+}
+.scroll11 table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  margin-top: 16px;
+  white-space: nowrap;
+}
+.scroll11 th,
+.scroll11 td {
+  padding: 15px 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.scroll11 th {
+  color: #536476;
+  background: #f4f7f8;
+}
+.compact11 td {
+  padding: 6px 10px;
+}
+.scroll11 progress {
+  display: inline;
+  width: 120px;
+  height: 10px;
+  margin: 0;
+}
+.station11 footer {
+  display: none;
+}
+.station11 .control {
+  background: #1c3440;
+}
+@media (max-width: 1050px) {
+  .signed11.station11 {
+    padding: 0;
+  }
+  .signed11 header {
+    width: 100%;
+    display: flex;
+    position: relative;
+    align-items: center;
+    padding: 12px;
+  }
+  .signed11 .brand11 {
+    display: flex;
+    padding: 3px;
+  }
+  .signed11 nav {
+    width: 100%;
+    flex-flow: row wrap;
+    gap: 0;
+  }
+  .signed11 nav small,
+  .signed11 nav span {
+    display: none;
+  }
+  .signed11 nav button {
+    padding: 9px;
+  }
+  .signed11 #fold11 {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+  }
+  .fold11 nav button:not(#fold11) {
+    display: none;
+  }
+  .public11 header {
+    justify-content: center;
+    gap: 5px;
+    padding: 14px;
+  }
+  .public11 nav {
+    gap: 2px;
+    justify-content: center;
+  }
+  .public11 nav button,
+  .public11 nav a {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .cover11 {
+    height: 420px;
+    padding-bottom: 105px;
+  }
+  .post11 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .post11 button {
+    padding: 18px;
+  }
+  .post11 b {
+    font-size: 38px;
+  }
+}
+@media (max-width: 760px) {
+  .login11,
+  .story11,
+  .next11,
+  .split11,
+  .post11 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .login11:before {
+    height: 200px;
+  }
+  .cover11 {
+    height: 365px;
+    background-position: 58% center;
+    padding: 22px 6% 80px;
+  }
+  .cover11 h1 {
+    font-size: 60px;
+  }
+  .cover11 .legend11 {
+    display: none;
+  }
+  main .search {
+    padding: 0 16px 18px;
+    margin: -54px auto 36px;
+  }
+  .tabs11 {
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .tabs11 button,
+  .tabs11 button[aria-pressed="true"] {
+    font-size: 11px;
+    padding: 14px 0;
+  }
+  .post11 button {
+    height: 320px;
+    padding: 22px;
+  }
+  .story11 {
+    margin: 35px 0;
+  }
+  .next11 .window11 {
+    display: none;
+  }
+  .kpi11 {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kpi11 button,
+  .split11 article,
+  .table11 {
+    padding: 14px;
+  }
+  .station11 .row > div {
+    max-width: 100%;
+  }
+  .station11.signed11 header {
+    display: block;
+  }
+  .station11 nav button {
+    font-size: 12px;
+  }
+  .station11 .login11:before {
+    background-size: 201% auto;
+  }
+  .public11 footer {
+    padding: 30px 6%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover11 h1,
+  .next11,
+  .split11,
+  .login11 {
+    animation: rise9 0.45s ease-out;
+  }
+}
+.next11 button,
+.story11 button {
+  background: #fff;
+  color: #112948;
+}
+button[aria-pressed="true"] {
+  color: #fff;
+}
+.station11 .signed11 .brand11 {
+  font-size: 20px;
+}
+.signed11 nav button span {
+  display: inline-block;
+}
+@media (max-width: 1050px) {
+  .signed11 nav button span {
+    display: none;
+  }
+}

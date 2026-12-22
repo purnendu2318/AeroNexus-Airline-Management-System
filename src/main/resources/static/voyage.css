@@ -1,0 +1,169 @@
+.roles8,
+.tiles8,
+.gallery8,
+.duo8 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.roles8 {
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 14px;
+}
+.roles8 button {
+  font-size: 13px;
+  padding: 10px 2px;
+}
+.roles8 button[aria-pressed="true"],
+#discover8 button[aria-pressed="true"] {
+  background: #102644;
+  color: white;
+  border-color: #ff572e;
+}
+.tiles8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tiles8 button,
+.gallery8 article,
+.duo8 article,
+.line8,
+main details {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+}
+.tiles8 button {
+  white-space: normal;
+  display: block;
+  color: var(--ink);
+}
+.tiles8 b {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.tiles8 span,
+.gallery8 p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.tiles8 button:hover,
+.gallery8 article:hover {
+  border-color: #ff572e;
+}
+.command8 {
+  background:
+    linear-gradient(90deg, #061a30fa, #061a30a3),
+    url(horizon.png) center/cover;
+  color: white;
+  padding: 4%;
+  border-radius: 24px;
+}
+.command8 .display,
+.command8 small {
+  color: white;
+  margin: 14px 0 26px;
+}
+.command8 b {
+  font-size: clamp(20px, 2vw, 30px);
+}
+.line8,
+main details {
+  margin: 10px 0;
+}
+.line8 input {
+  width: auto;
+}
+main summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.gallery8 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gallery8 article {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+}
+.gallery8 p,
+.gallery8 h2 {
+  margin: 0 6px;
+}
+.gallery8 article > button {
+  margin-top: auto;
+}
+.scene8 {
+  aspect-ratio: 1;
+  background: url(atlas.png) no-repeat;
+  background-size: 301% 301%;
+  border-radius: 12px;
+}
+.duo8 article {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.duo8 h2 {
+  margin: 0 0 8px;
+}
+#discover8 > .row {
+  justify-content: flex-start;
+  align-items: end;
+}
+#discover8,
+.duo8,
+.tiles8 {
+  margin-bottom: 40px;
+}
+@media (max-width: 960px) {
+  .tiles8,
+  .gallery8 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .duo8 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .gallery8,
+  .duo8 article {
+    grid-template-columns: 1fr;
+  }
+  .tiles8 {
+    gap: 8px;
+  }
+  .tiles8 button {
+    padding: 12px;
+  }
+  .tiles8 b {
+    font-size: 15px;
+  }
+  .tiles8 span {
+    font-size: 13px;
+  }
+}
+#pack8 .line8 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+#pack8 input[type="checkbox"] {
+  position: static;
+  opacity: 1;
+  appearance: auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #ff572e;
+  pointer-events: auto;
+  transform: none;
+}

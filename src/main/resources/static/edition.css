@@ -1,0 +1,193 @@
+.tour {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+  background: #0d2a40;
+  color: white;
+}
+.labnav {
+  justify-content: flex-start;
+  gap: 7px;
+  margin: 18px 0;
+}
+.labnav button {
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.cabin canvas {
+  width: 100%;
+  height: clamp(370px, 48vw, 520px);
+  display: block;
+  cursor: pointer;
+}
+.cabin > button {
+  display: block;
+  margin: 0 auto 12px;
+}
+.cabin output {
+  font: 14px Plex;
+  display: block;
+  color: var(--accent);
+}
+.cabin input {
+  padding: 0;
+  accent-color: #fc673a;
+}
+.terminal {
+  background: #0a2537;
+  color: white;
+  padding: 32px 6%;
+  overflow: hidden;
+}
+.tarmac {
+  margin: 24px 0 42px;
+  background: #142f42;
+  border-block: 2px dashed #81919a;
+  text-align: center;
+  padding: 18px;
+  color: #f3bd6e;
+  font: 13px Plex;
+}
+.gates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6%;
+  padding: 0 4%;
+}
+.gates button {
+  position: relative;
+  background: #205168;
+  color: white;
+  border: 1px solid #66b4bc;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  padding: 22px 2px;
+  font-size: 24px;
+}
+.gates button::before {
+  content: "✈︎";
+  position: absolute;
+  left: 50%;
+  top: -37px;
+  transform: translateX(-50%) rotate(-90deg);
+  color: #efa379;
+}
+.gates button[aria-pressed="true"] {
+  background: #fa9468;
+  color: #071525;
+}
+.walk {
+  border-radius: 12px;
+  background: #234d61;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+.scan {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 5px;
+}
+.scan li {
+  border-top: 4px solid var(--line);
+  font: 13px/1.7 Plex;
+  padding: 9px 0;
+}
+.scan .scanned {
+  border-color: #159781;
+}
+.pass {
+  border: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  background:
+    linear-gradient(105deg, #071b2e 10%, #071b2ee3 50%, #081e32a6),
+    url(horizon.png) center/cover;
+}
+.pass .qr {
+  padding: 24px;
+  border-radius: 8px;
+}
+.pass h2 {
+  font: 58px Instrument;
+  margin: 0;
+}
+.flightmeta {
+  font: 15px Plex;
+  margin: 12px 0;
+}
+.seatmeta {
+  display: flex;
+  gap: 24px;
+  margin: 15px 0;
+  font: 11px Plex;
+  color: #ffc7ac;
+}
+.seatmeta strong {
+  font: 22px Manrope;
+  color: white;
+}
+.pass > div:first-child {
+  border-left: 4px solid #ff774d;
+  padding-left: 18px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+}
+@media (max-width: 1180px) {
+  header:has(nav:not([hidden])) {
+    justify-content: center;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+@media (max-width: 650px) {
+  .pass {
+    padding: 15px;
+  }
+  .pass h2 {
+    font-size: 42px;
+  }
+  .seatmeta {
+    gap: 10px;
+  }
+  .seatmeta strong {
+    font-size: 17px;
+  }
+  .terminal {
+    padding: 18px 10px;
+  }
+  .gates {
+    gap: 4px;
+    padding: 0;
+  }
+  .gates small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .walk {
+    padding: 12px;
+  }
+  .labnav button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .tarmac {
+    font-size: 10px;
+  }
+  .cabin canvas {
+    height: 350px;
+  }
+}

@@ -1,0 +1,193 @@
+.controls12 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.controls12 button {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff90;
+  background: #081b3444;
+  color: white;
+  font-size: 19px;
+}
+.controls12 button:hover {
+  background: white;
+  color: #0c203b;
+}
+.controls12 span {
+  margin-left: 8px;
+  font: 12px Plex;
+  letter-spacing: 1px;
+}
+dialog.compare12,
+dialog.change12 {
+  background: #faf9f5;
+  color: #142943;
+  border: 0;
+  padding: 26px;
+  border-radius: 18px;
+  width: min(930px, 95vw);
+  max-width: 95vw;
+  max-height: 92svh;
+  overflow: auto;
+}
+dialog.change12 {
+  width: min(520px, 95vw);
+}
+.choices12 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 12px;
+}
+.choices12 article {
+  background: white;
+  border: 1px solid #d5dbdf;
+  border-radius: 12px;
+  padding: 18px;
+}
+.choices12 article:first-child {
+  border-color: #b28849;
+}
+.choices12 b {
+  font-size: 23px;
+}
+.choices12 h3 {
+  font-size: 19px;
+}
+.choices12 button {
+  margin: 0;
+  padding: 10px !important;
+}
+.chairs12 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 0.36fr repeat(3, 1fr);
+  gap: 6px;
+}
+.chairs12 button {
+  margin: 0;
+  padding: 9px 0;
+  min-width: 0;
+  font-size: 13px;
+}
+.chairs12 button:disabled {
+  opacity: 0.36;
+}
+.chairs12 button.current12 {
+  background: #c69c5c;
+  color: #12253a;
+  opacity: 1;
+}
+.chairs12 button[aria-pressed="true"] {
+  background: #112948;
+  color: white;
+}
+.updates12 {
+  background: #fff4dd;
+  border: 1px solid #dbb579;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.updates12 article {
+  margin-top: 10px;
+}
+.updates12 p {
+  margin: 3px 0;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title12 {
+    animation: rise9 0.45s ease-out;
+  }
+}
+@media (max-width: 760px) {
+  .cover11 .legend11 {
+    display: block;
+    position: absolute;
+    right: 6%;
+    bottom: 74px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .controls12 button {
+    width: 32px;
+    height: 32px;
+  }
+  .controls12 span {
+    display: none;
+  }
+  .cover11 h1 {
+    margin: 12px 0;
+  }
+  .title12 {
+    max-width: 95%;
+  }
+  .title12 small {
+    font-size: 10px;
+  }
+  .choices12 article {
+    padding: 12px;
+  }
+  .choices12 h3,
+  .choices12 p {
+    margin: 5px 0;
+  }
+  .choices12 b {
+    font-size: 19px;
+  }
+  .choices12 button {
+    width: 100%;
+  }
+}
+.explore12 {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: white;
+  border: 1px solid #dedfdc;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.explore12 small {
+  align-self: center;
+}
+.dates12 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+.dates12 button {
+  padding: 11px 4px;
+  margin: 0;
+  font-size: 12px;
+}
+.dates12 b {
+  display: block;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.dates12 button.low12 {
+  background: #d3efdc;
+  color: #0d563e;
+  border-color: #62a48b;
+}
+@media (max-width: 760px) {
+  .dates12 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .explore12 label {
+    width: 100%;
+  }
+  .search form > .wide {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .search form > .wide button {
+    font-size: 12px;
+  }
+}
