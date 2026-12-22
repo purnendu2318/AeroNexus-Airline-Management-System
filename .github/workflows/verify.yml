@@ -1,0 +1,39 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp clean verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: Test concurrent bookings and passenger isolation
+        run: |
+          java -jar target/aeronexus-12.0.jar '--spring.datasource.url=jdbc:h2:mem:ci;MODE=MySQL;DATABASE_TO_LOWER=TRUE' > server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-connrefused http://127.0.0.1:8080/api/csrf >/dev/null || { tail -60 server.log; exit 1; }
+          python tests/booking_race.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeronexus-java21
+          path: target/aeronexus-12.0.jar
+          if-no-files-found: error
