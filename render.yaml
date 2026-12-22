@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: aeronexus-meridian
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        value: "jdbc:h2:mem:demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE"
+      - key: SERVER_SERVLET_SESSION_COOKIE_SECURE
+        value: "true"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx224m -XX:ActiveProcessorCount=1"
