@@ -7,6 +7,8 @@
 
 Book a flight as a passenger, change its gate as an operator, then see who has acknowledged the update. Both portals share a Spring Boot backend and a single database.
 
+**[Try the live demo](https://aeronexus-meridian.onrender.com/)** · The free server may take about a minute to wake up. Use fictional details and a unique demo password. Accounts and bookings reset when the server restarts. Staff access is local only.
+
 ![Passenger flight search](docs/booking.png)
 
 [Run locally](#run-locally) · [Architecture](#architecture) · [Database](#database) · [API and tests](API.md) · [Gallery](#gallery)
