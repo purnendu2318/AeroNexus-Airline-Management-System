@@ -24,9 +24,30 @@ Use the same HTTP session for each workflow. GET /api/csrf returns token. Send i
 | POST /api/bookings/{pnr}/cancel | Releases all seats and credits the booking once. |
 | POST /api/bookings/{pnr}/change | id and seat for check-in, or id and target for a delayed leg transfer. |
 
+## Example checkout
+
+Use a fresh session and an available seat. Fetch a CSRF token, register a test passenger, log in with form data, and fetch a new CSRF token. Keep the session cookie throughout. The following example assumes a valid hold returned by POST /api/holds.
+
+```http
+POST /api/bookings HTTP/1.1
+Content-Type: application/json
+X-CSRF-TOKEN: <current token>
+Cookie: JSESSIONID=<session>
+
+{"token":"<hold token>","names":["Demo Passenger"],"extra":0,"wallet":false}
+```
+
+Read `pnr` from the successful JSON response. If the response is lost, repeat the same request with the same session and hold token. Verify the PNR in GET /api/state. The [executable example](tests/booking_race.py) computes a dated fare and makes the requests in order.
+
+| HTTP status | Next step |
+|---|---|
+| 401 | Sign in and refresh the CSRF token. |
+| 403 | Check the role and CSRF token. |
+| 409 | Refresh availability or reload the current schedule revision before retrying a conflicting change. |
+
 ## Automated smoke test
 
-Run only against a fresh local test database on port 8080. With Python 3 and requests installed run python tests/booking_race.py while the server is running. The test creates two disposable passenger accounts, attempts to reserve the same seat simultaneously and checks authorisation, receipt replay, cancellation, transaction rollback and fare validation. It leaves test rows and one ten-minute hold. Use a separate working directory for a throwaway H2 file.
+Run only against a fresh local test database on port 8080. With Python 3 and requests installed run python tests/booking_race.py while the server is running. The test creates four disposable passenger accounts, attempts to reserve the same seat simultaneously and checks authorisation, receipt replay, cancellation, transaction rollback and fare validation. It leaves test rows and one ten-minute hold. Use a separate working directory for a throwaway H2 file.
 
 ## Manual tests
 
